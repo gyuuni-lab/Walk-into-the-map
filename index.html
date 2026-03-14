@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>My Map Explorer</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #map { height: 100vh; }
+
+  /* 패널 기본 */
+  #controlPanel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 12px;
+    width: 180px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+  }
+
+  /* 모바일 접힘 */
+  #controlPanel.collapsed {
+    height: 40px;
+    overflow: hidden;
+  }
+
+  /* 패널 상단 바 */
+  #panelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  #panelHeader span {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  #panelToggleBtn {
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* 버튼 스타일 */
+  .mode-btn {
+    padding: 8px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: white;
+    transition: 0.2s;
+  }
+
+  .mode-btn.on {
+    background: #4A90E2;
+  }
+
+  .mode-btn.off {
+    background: #888;
+  }
+
+  label {
+    font-size: 12px;
+    margin-top: 6px;
+    color: #333;
+    display: block;
+  }
+
+  input[type="color"],
+  input[type="number"],
+  input[type="range"] {
+    width: 100%;
+    margin-top: 3px;
+  }
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔹 조작 패널 -->
+<div id="controlPanel" class="">
+  
+  <div id="panelHeader">
+    <span>지도 도구</span>
+    <div id="panelToggleBtn">▼</div>
+  </div>
+
+  <button id="drawToggleBtn" class="mode-btn on">그리기 ON/OFF</button>
+  <button id="eraserBtn" class="mode-btn off">지우개 ON/OFF</button>
+  <button id="deleteBtn" class="mode-btn off">영역 삭제</button>
+
+  <label>선 색상</label>
+  <input type="color" id="lineColor" value="#00ff00">
+
+  <label>선 두께</label>
+  <input type="number" id="lineWidth" min="2" max="10" value="4">
+
+  <label>지우개 크기</label>
+  <input type="range" id="eraserSize" min="5" max="80" value="25">
+
+  <button id="undoBtn" class="mode-btn off">되돌리기</button>
+
+  <button id="gpsBtn" class="mode-btn off">내 위치 보기</button>
+  <button id="autoTrackBtn" class="mode-btn off">자동 기록 ON/OFF</button>
+</div>
+
+<!-- 지도 -->
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
